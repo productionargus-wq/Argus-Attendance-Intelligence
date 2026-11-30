@@ -3075,7 +3075,16 @@
         });
 
         faceMesh.onResults(onFaceMeshResults);
-        faceMeshReady = true;
+        if (typeof faceMesh.initialize === 'function') {
+          faceMesh.initialize().then(() => {
+            faceMeshReady = true;
+          }).catch((err) => {
+            console.error('FaceMesh initialize failed:', err);
+            faceMeshReady = false;
+          });
+        } else {
+          faceMeshReady = true;
+        }
       } catch (err) {
         console.warn('FaceMesh initialization notice:', err);
         faceMeshReady = false;
@@ -3122,6 +3131,10 @@
         try {
           await faceMesh.send({ image: video });
         } catch (e) {
+          if (!window._faceMeshLastErrLogged || now - window._faceMeshLastErrLogged > 3000) {
+            window._faceMeshLastErrLogged = now;
+            console.error('[FaceMesh] send() error:', e);
+          }
         } finally {
           isProcessingFrame = false;
         }

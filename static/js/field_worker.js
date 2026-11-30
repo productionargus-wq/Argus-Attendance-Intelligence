@@ -3156,7 +3156,16 @@
           minTrackingConfidence: 0.5
         });
         faceMesh.onResults(onFaceMeshResults);
-        faceMeshReady = true;
+        if (typeof faceMesh.initialize === 'function') {
+          faceMesh.initialize().then(() => {
+            faceMeshReady = true;
+          }).catch((err) => {
+            console.error('FaceMesh initialize failed:', err);
+            faceMeshReady = false;
+          });
+        } else {
+          faceMeshReady = true;
+        }
       } catch (err) {
         console.warn('FaceMesh initialization notice:', err);
         faceMeshReady = false;

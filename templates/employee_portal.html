@@ -2655,7 +2655,7 @@
       if (typeof FaceMesh === 'undefined') {
         return false;
       }
-      if (portalFaceMesh && portalFaceMeshReady) return true;
+      if (portalFaceMesh) return portalFaceMeshReady;
 
       try {
         portalFaceMesh = new FaceMesh({
@@ -2668,8 +2668,17 @@
           minTrackingConfidence: 0.5
         });
         portalFaceMesh.onResults(onPortalFaceMeshResults);
-        portalFaceMeshReady = true;
-        return true;
+        if (typeof portalFaceMesh.initialize === 'function') {
+          portalFaceMesh.initialize().then(() => {
+            portalFaceMeshReady = true;
+          }).catch((err) => {
+            console.error('Portal FaceMesh initialize failed:', err);
+            portalFaceMeshReady = false;
+          });
+        } else {
+          portalFaceMeshReady = true;
+        }
+        return portalFaceMeshReady;
       } catch (err) {
         console.warn('Portal FaceMesh initialization error:', err);
         portalFaceMeshReady = false;
