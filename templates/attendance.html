@@ -3102,6 +3102,11 @@
         return;
       }
 
+      // Lazy-retry FaceMesh initialization in case deferred script finished loading after startCamera()
+      if (!faceMeshReady && typeof FaceMesh !== 'undefined') {
+        initFaceMesh();
+      }
+
       const now = Date.now();
 
       // Check cooldown update if active

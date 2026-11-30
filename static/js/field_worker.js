@@ -3169,6 +3169,10 @@
         isDetectionRunning = false;
         return;
       }
+      // Lazy-retry FaceMesh initialization in case deferred script finished loading after startTerminalCamera()
+      if (!faceMeshReady && typeof FaceMesh !== 'undefined') {
+        initFaceMesh();
+      }
       const now = Date.now();
       const video = document.getElementById('cameraFeed');
       if (now - lastFwDetectionTs >= 100 && faceMeshReady && video && video.readyState >= 2 && !isProcessingPunch && !isProcessingFrame) {
