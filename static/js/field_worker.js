@@ -3147,7 +3147,7 @@
       if (faceMesh) return;
       try {
         faceMesh = new FaceMesh({
-          locateFile: (file) => '/static/vendor/mediapipe/' + file + '?v=20261111_v1'
+          locateFile: (file) => '/static/vendor/mediapipe/' + file + '?v=20261130_v2'
         });
         faceMesh.setOptions({
           maxNumFaces: 1,

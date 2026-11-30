@@ -1,11 +1,11 @@
 
+  (function() {
   var Module = typeof createMediapipeSolutionsPackedAssets !== 'undefined' ? createMediapipeSolutionsPackedAssets : {};
   
   if (!Module.expectedDataFileDownloads) {
     Module.expectedDataFileDownloads = 0;
   }
   Module.expectedDataFileDownloads++;
-  (function() {
    var loadPackage = function(metadata) {
   
       var PACKAGE_PATH = '';
@@ -47,7 +47,7 @@
           var size = packageSize;
           if (event.total) size = event.total;
           if (event.loaded) {
-            if (!xhr.addedTotal) {
+            if (!xhr.addedTotal || !Module.dataFileDownloads || !Module.dataFileDownloads[url]) {
               xhr.addedTotal = true;
               if (!Module.dataFileDownloads) Module.dataFileDownloads = {};
               Module.dataFileDownloads[url] = {
