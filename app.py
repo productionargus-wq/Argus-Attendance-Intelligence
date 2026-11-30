@@ -2491,12 +2491,18 @@ def salary_report():
 @super_admin_required
 def api_get_companies():
     search = request.args.get('search', '').strip()
-    page = int(request.args.get('page', 1))
-    limit = int(request.args.get('limit', 10))
+    try:
+        page = max(1, int(request.args.get('page', 1)))
+    except (TypeError, ValueError):
+        page = 1
+    try:
+        limit = max(1, int(request.args.get('limit', 10)))
+    except (TypeError, ValueError):
+        limit = 10
     result = database.get_all_companies(search=search, page=page, limit=limit)
     result['companies'] = result.get('data', [])
     import math
-    result['pages'] = math.ceil(result['total'] / limit) if limit else 1
+    result['pages'] = max(1, math.ceil(result['total'] / limit)) if limit else 1
     return jsonify(result)
 
 @app.route('/api/companies', methods=['POST'])

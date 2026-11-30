@@ -628,6 +628,8 @@ def calculate_company_days_active(registered_date_val, created_at_val=None):
 def get_all_companies(search='', page=1, limit=10):
     """Retrieves paginated companies with employee count, limit, and registered date."""
     db = get_db()
+    page = max(1, int(page or 1))
+    limit = int(limit) if limit is not None else 10
     query = {}
     search_str = str(search or '').strip()
     if search_str:
@@ -642,7 +644,10 @@ def get_all_companies(search='', page=1, limit=10):
         ]
         
     total = db.company_admin.count_documents(query)
-    cursor = db.company_admin.find(query).sort([("created_at", DESCENDING), ("_id", DESCENDING)])
+    # Exclude heavy base64 logo_data and sensitive password hashes from list queries
+    # to prevent MongoDB Atlas network timeouts on pagination.
+    projection = {'logo_data': 0, 'password': 0, 'password_hash': 0}
+    cursor = db.company_admin.find(query, projection).sort([("created_at", DESCENDING), ("_id", DESCENDING)])
     if limit and limit > 0:
         cursor = cursor.skip((page - 1) * limit).limit(limit)
         

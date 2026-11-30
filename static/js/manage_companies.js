@@ -891,6 +891,9 @@ document.addEventListener('DOMContentLoaded', function () {
       });
 
       const res = await fetch(`/api/companies?${params.toString()}`);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
       const data = await res.json();
       loadedCompanies = data.companies || [];
 
