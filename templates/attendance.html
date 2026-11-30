@@ -2955,7 +2955,8 @@
               });
             }
 
-            updateBlinkHUD(1, '✨ முகம் உறுதியானது! அசையாமல் நிற்கவும்...', false, false, true);
+            const isTaLang = (typeof tamilVoice !== 'undefined' && tamilVoice && tamilVoice.getLanguage() === 'ta');
+            updateBlinkHUD(1, isTaLang ? '✨ முகம் உறுதியானது! அசையாமல் நிற்கவும்...' : '✨ Face Aligned! Hold steady...', false, false, true);
 
             if (faceReticle) {
               faceReticle.style.borderColor = '#10b981';
@@ -2965,7 +2966,8 @@
             if (alignedDuration >= 3800) {
               // 3.8s reached! Face held steady & verified -> auto capture!
               playChime('success');
-              updateBlinkHUD(2, '✨ முக அடையாளம் சரிபார்க்கப்பட்டது! Recording...');
+              const isTaLang = (typeof tamilVoice !== 'undefined' && tamilVoice && tamilVoice.getLanguage() === 'ta');
+              updateBlinkHUD(2, isTaLang ? '✨ முக அடையாளம் சரிபார்க்கப்பட்டது! Recording...' : '✨ Face Verified! Recording...');
               reticlePulse();
               executeAttendancePunch('steady_face');
               return;
@@ -3187,7 +3189,8 @@
           isAIModelReady = false;
           calibratedFrames = 0;
           hasAnnouncedWarmup = false;
-          updateBlinkHUD(0, '⚡ AI கேமரா தயாராகிறது... (AI Starting...)', false, true);
+          const isTaLang = (typeof tamilVoice !== 'undefined' && tamilVoice && tamilVoice.getLanguage() === 'ta');
+          updateBlinkHUD(0, isTaLang ? '⚡ AI கேமரா தயாராகிறது... (AI Starting...)' : '⚡ Initializing Face AI...', false, true);
 
           if (aiWarmupTimer) clearTimeout(aiWarmupTimer);
           aiWarmupTimer = setTimeout(() => {
@@ -3458,7 +3461,8 @@
       if (source === 'blink') {
         updateBlinkHUD(2, '✨ Verifying Face (2 Blinks)...');
       } else if (source === 'steady_face') {
-        updateBlinkHUD(2, '✨ முக அடையாளம் சரிபார்க்கப்படுகிறது...', false, false, true);
+        const isTaLang = (typeof tamilVoice !== 'undefined' && tamilVoice && tamilVoice.getLanguage() === 'ta');
+        updateBlinkHUD(2, isTaLang ? '✨ முக அடையாளம் சரிபார்க்கப்படுகிறது...' : '✨ Verifying Face...', false, false, true);
       }
 
       try {
