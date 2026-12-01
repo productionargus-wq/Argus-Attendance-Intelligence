@@ -8144,9 +8144,9 @@ def get_company_leave_policy(company_id=None):
         }
 
     # 2. Check company_admin document
-    comp = db.company_admin.find_one(build_id_filter(company_id))
+    comp = db.company_admin.find_one(build_id_filter(company_id), {'leave_policy': 1})
     if not comp:
-        comp = db.companies.find_one(build_id_filter(company_id))
+        comp = db.companies.find_one(build_id_filter(company_id), {'leave_policy': 1})
     if comp and 'leave_policy' in comp and isinstance(comp['leave_policy'], dict):
         pol = comp['leave_policy']
         cl = int(pol.get('casual_leave_annual', pol.get('casual_leave', default_policy['casual_leave'])))
@@ -8571,7 +8571,10 @@ def get_company_overall_leaves(company_id):
     if pol_rec and isinstance(pol_rec.get('overall_custom_leaves'), list):
         return _normalize_custom_leaves_list(pol_rec['overall_custom_leaves'], default_source='overall')
 
-    comp = db.company_admin.find_one(build_id_filter(storage_comp_id)) or db.companies.find_one(build_id_filter(storage_comp_id))
+    comp = (
+        db.company_admin.find_one(build_id_filter(storage_comp_id), {'overall_custom_leaves': 1})
+        or db.companies.find_one(build_id_filter(storage_comp_id), {'overall_custom_leaves': 1})
+    )
     if comp and isinstance(comp.get('overall_custom_leaves'), list):
         return _normalize_custom_leaves_list(comp['overall_custom_leaves'], default_source='overall')
     return []
